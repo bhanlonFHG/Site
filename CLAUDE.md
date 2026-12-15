@@ -1,189 +1,184 @@
-# FHG Builders — Claude Project Brief
-> Paste this file at the start of every Claude session. Keep it updated after each sprint.
+# FHG Builders Website — Project Brief
+
+> The source of truth for every Claude session on the FHG website. It lives at the root of the repo, and the copy in the Claude Project should match it.
+> Last updated: 2026-12-15
 
 ---
 
-## Repo & Deployment
+## Rules for every session
+
+1. **Work from the latest `dev` branch, every time.** Never edit from memory, old uploads, or files pasted into an earlier chat.
+   - If the Site folder is connected, confirm it's on `dev` and has just been pulled in GitHub Desktop.
+   - Otherwise, read straight from GitHub. The repo is public, so no token is needed:
+     - `git clone --branch dev --depth 1 https://github.com/bhanlonFHG/Site`
+     - or single files: `https://raw.githubusercontent.com/bhanlonFHG/Site/dev/<path>`
+2. **Run `/check` before editing.** If anything fails, stop and resolve it first.
+3. **All changes go to `dev`. Never edit `main` directly.** Brent reviews and merges `dev` into `main`, which is what goes live.
+4. **No tokens, passwords or API keys** in the repo, a chat, or the Project files. The repo is public.
+5. **Edit whole files cleanly.** Edit the connected folder in place, or deliver complete files, never partial snippets. Use Python read/replace/write scripts for multi-line HTML/CSS edits rather than find-and-replace.
+6. **Avoid duplicate scripts.** Before reinserting a script block, strip every existing copy of it. Use distinct JS variable names (e.g. `heroSlides`, not `slides`).
+7. **Keep nav and footer identical across pages.** If one changes, update every page and this file.
+8. **No placeholder or stock images.** If a section needs photos that don't exist, flag it and pause.
+9. **Mobile first.** Every component must be responsive. Check at 375px, 768px and 1280px.
+10. **End of session:** update the Open Items and Session Log below.
+
+---
+
+## Who's who
+
+| Name | Role |
+|------|------|
+| Brent Hanlon | Owner. Reviews and merges `dev` into `main` |
+| Amanda Groves | Website development on `dev` |
+| Jesse Steinert | Secondary contact listed on the site |
+
+---
+
+## Repo, branches and deployment
 
 | Item | Value |
 |------|-------|
-| GitHub repo | `github.com/bhanlonFHG/Site` |
-| GitHub user | `bhanlonFHG` |
-| Deploy platform | Netlify (auto-deploys from `main` branch) |
-| Version control tool | GitHub Desktop |
-| Live URL | *(add Netlify URL here)* |
+| Repo | `github.com/bhanlonFHG/Site` (public) |
+| Working branch | `dev` |
+| Live branch | `main`. Netlify publishes it to **fhgbuilders.com** |
+| Dev preview | `dev--fhgbuilderssite.netlify.app` (needs branch deploys turned on for `dev` in Netlify) |
+| Netlify subdomain | `fhgbuilderssite.netlify.app` |
+| Version control | GitHub Desktop, no terminal |
+| DNS | Bluehost nameservers (moved Dec 2026). Email runs on Microsoft 365. **Don't touch DNS.** |
+
+### Workflow
+1. In GitHub Desktop, switch to `dev`, then **Fetch origin** and **Pull origin**.
+2. Edit with Claude.
+3. **Commit to dev**, then **Push origin**.
+4. Review the changes on the dev preview.
+5. Open a pull request from `dev` into `main`. Brent merges it, and Netlify publishes within about a minute.
+6. Rollback: in Netlify, go to Deploys, click the last good deploy and choose **Publish deploy**.
+
+If two people are working, pull before starting and don't edit the same page at the same time.
 
 ---
 
-## Tech Stack
+## Tech stack
 
-- **Plain HTML / CSS / Vanilla JS** — no framework, no build step
-- Files deploy as-is; what you commit is what goes live
-- No package.json, no bundler, no compilation required
-
----
-
-## Brand Tokens
-
-| Token | Value |
-|-------|-------|
-| Background | `#F1F1F0` |
-| Accent (steel blue) | `#1E3A4A` |
-| Gold / bronze | `#A07840` |
-| Text dark | `#1a1a18` |
-| Text mid | *(check main.css for `--c-text-mid`)* |
-| Display font | Barlow Condensed (Google Fonts) — weights 300, 400, 500, 600 |
-| Body font | DM Sans (Google Fonts) — weights 300, 400, 500; italic 300 |
+- Plain HTML / CSS / vanilla JS. No framework, no build step, no package.json.
+- What's committed is what goes live.
 
 ---
 
-## File Structure
+## File structure
 
 ```
 Site/
-├── CLAUDE.md                        ← This file
-├── .gitignore                       ← Excludes .DS_Store files
+├── CLAUDE.md                 ← this file
 ├── README.md
-├── index.html                       ← Homepage (Residential-weighted)
-├── portfolio.html                   ← Full portfolio page
-│
-├── css/
-│   ├── main.css                     ← Global styles, brand tokens, all shared components
-│   └── portfolio.css                ← Portfolio page-specific styles
-│
-├── js/
-│   ├── main.js                      ← Nav, hero slider, scroll animations, inquiry form
-│   ├── portfolio.js                 ← Portfolio page logic
-│   └── gallery-manifest.json        ← Project gallery data (images + metadata)
-│
-└── images/
-    ├── hero/                        ← Full-bleed hero slider images
-    │   ├── hero-cherry.jpg
-    │   ├── hero-kerr.jpg
-    │   ├── hero-long.jpg
-    │   └── hero-steele.jpg
-    └── residential/                 ← All residential project imagery
-        ├── cover-*.jpg              ← Portfolio card thumbnails (11 projects)
-        ├── portfolio-hero-cherry.jpg ← Large hero image for portfolio section
-        └── gallery-*/               ← Full image galleries by project name
-            ├── gallery-arvada/      (34 images)
-            ├── gallery-cherry/      (15 images)
-            ├── gallery-denver_kb/   (13 images)
-            ├── gallery-duke/        (6 images)
-            ├── gallery-hartline/    (2 images)
-            ├── gallery-kampen/      (2 images)
-            ├── gallery-kerr/        (26 images)
-            ├── gallery-locust/      (5 images)
-            ├── gallery-long/        (16 images)
-            ├── gallery-saddle/      (6 images)
-            └── gallery-steele/      (6 images)
-```
-
-**Pages not yet built** (next phases):
-```
-pages/
+├── .gitignore                ← excludes .DS_Store
+├── index.html                ← Home
 ├── residential.html
 ├── commercial.html
-├── design-consulting.html
-└── development.html
+├── development.html
+├── portfolio.html
+├── about.html
+├── css/
+│   ├── main.css              ← global styles, brand tokens, shared components
+│   ├── portfolio.css
+│   ├── development.css
+│   └── about.css
+├── js/
+│   ├── main.js               ← nav, hero slider, scroll animations, inquiry form
+│   ├── portfolio.js          ← portfolio filters, project modal, project data
+│   └── gallery-manifest.json ← residential gallery image lists
+└── images/
+    ├── hero/                 ← hero slider images
+    ├── residential/          ← cover-*.jpg + gallery-*/ (11 projects)
+    └── Commercial/           ← cover-*.jpg + gallery-cherryvalley/, gallery-clarkson/
 ```
 
 ---
 
-## Key URLs & Credentials
+## Pages
+
+| Page | Sections | Extra CSS/JS |
+|------|----------|--------------|
+| `index.html` | Hero slider → Brand statement + stats → Services (residential + commercial) → Featured portfolio → Inquiry (Calendly + form) → Footer | — |
+| `residential.html` | Hero → Brand statement → Services → Process → Inquiry → Footer | — |
+| `commercial.html` | Hero → Brand statement → Services → Process → Inquiry → Footer | — |
+| `development.html` | Header → Approach → Projects → Criteria → Contact (`#contact`) → Footer | `development.css` |
+| `portfolio.html` | Filterable project grid (18 projects) with a gallery modal. **No footer.** | `portfolio.css`, `portfolio.js` |
+| `about.html` | Header → Philosophy → Team (Jesse, Brent, Dan, Kirk) → Inquiry → Footer | `about.css` |
+
+**Nav (all pages):** Logo (inline SVG) · Residential · Commercial · Projects · Development · About · "Start Your Project" CTA → `#inquiry` (portfolio links to `index.html#inquiry`).
+
+---
+
+## Brand tokens (from `css/main.css`)
+
+| Token | Value | Use |
+|-------|-------|-----|
+| `--c-bg` | `#F1F1F0` | Primary background |
+| `--c-bg-alt` | `#E8E8E6` | Alternate sections |
+| `--c-dark` | `#181818` | Dark sections, footer |
+| `--c-text` | `#181818` | Primary text |
+| `--c-text-mid` | `#444444` | Secondary text |
+| `--c-text-muted` | `#787878` | Captions, labels |
+| `--c-accent` | `#1E3A4A` | Steel blue accent |
+| `--c-gold` | `#A07840` | Bronze accent |
+
+- **Display font:** Barlow Condensed (300, 400, 500, 600)
+- **Body font:** DM Sans (300, 400, 500, italic 300)
+- **Spacing:** `--sp-xs` 0.5rem · `--sp-sm` 1rem · `--sp-md` 2rem · `--sp-lg` 4rem · `--sp-xl` 7rem
+- **Layout:** `--max-w` 1200px · `--nav-h` 72px (60px on mobile)
+
+---
+
+## Brand and copy
+
+- **Tagline system (two lines, used together):**
+  - "Standards Raised." leads, with "Construction Shouldn't Be Hard." under it, on Residential, Commercial and Design contexts. The Residential and Commercial heroes use the same pair and styling.
+  - "Construction Shouldn't Be Hard." leads in Development contexts
+- **Positioning:** a contractor brand, not a lifestyle brand. National-contractor rigor with boutique attention. Competes on craft, design intelligence and reliability, not price.
+- **Voice:** confident and direct. Not corporate-stiff, not contractor-casual. Keep Brent's own phrasing where it exists.
+- **Never write** generic contractor copy ("we take pride in our work," "no job too big or too small").
+- **"Enterprise-grade project management"** is being replaced (see Open Items). Don't add new instances.
+- **Proof points on the site:** 15+ years of experience *each* principal (not combined) · $150K–$10M project range.
+- **Geography:** Denver metro. Luxury residential is the flagship credential.
+- **Photography first.** No stock photos.
+
+---
+
+## Contact details used on the site
 
 | Item | Value |
 |------|-------|
 | Calendly | `https://calendly.com/bhanlon-fhgbuilders/consultation` |
-| Primary email | bhanlon@fhgbuilders.com |
-| Secondary email | jsteinert@fhgbuilders.com |
-| Primary phone | 719-237-4448 |
-| Secondary phone | 303-517-8534 |
+| Primary | Brent, bhanlon@fhgbuilders.com, 719-237-4448 |
+| Secondary | Jesse, jsteinert@fhgbuilders.com, 303-517-8534 |
+| Legal name in footer | FHG Builders, LLC, licensed general contractor in Colorado |
 
 ---
 
-## Current Page Inventory
+## Open items (priority order)
 
-### `index.html` — Homepage
-Sections in order:
-1. **Nav** — Logo (inline SVG), links to 5 destinations, "Start Your Project" CTA, mobile hamburger
-2. **Hero** — Full-bleed image slider (4 slides: Long, Steele, Kerr, Cherry). Auto-advances with dot indicators and project label
-3. **Brand Statement** — Two-column: copy + stats grid (15+ yrs experience, $150K–$10M range, 20+ projects, 1 dedicated lead)
-4. **Services** — 3-card grid: Custom Home Builds, Whole-Home Renovations, Additions & Expansions
-5. **Portfolio** — Hero project (Cherry Hills) + 4-up grid (Kerr, Long, Steele, Arvada) + "View More" link to portfolio.html
-6. **Process** — 4-step: Vision & Proposal → Design & Permitting → Construction → Handoff & First-Year Support
-7. **Testimonial** — Placeholder quote (real testimonial needed)
-8. **Inquiry** — Two-column: Calendly inline widget (left) + contact form (right)
-9. **Footer** — 4-column: Brand/address, Services nav, Contact info, Start a Project links
-
-### `portfolio.html` — Portfolio Page
-*(Add description of sections once reviewed)*
+- [ ] **Contact forms don't send.** The forms on Home, Residential and Commercial show "Message Sent" but deliver nothing (`js/main.js`, see the TODO). Wire them to Netlify Forms.
+- [ ] **Copy:** replace "enterprise-grade project management" everywhere it appears (Home headline, footer blurb on every page, meta descriptions, About, Commercial, Development). Brent to choose the replacement line.
+- [ ] **Tagline casing:** the hero uses "Construction Shouldn't Be Hard." and other places use "Construction shouldn't be hard." Pick one.
+- [ ] **Development page:** three "Photo Coming Soon" project cards. The nav CTA points to `#inquiry`, which doesn't exist on this page (its contact section is `#contact`).
+- [ ] **Portfolio:** 9 of 18 projects still say "Photos coming soon." Photos for **Cherry Valley** and **Clarkson St** are already in `images/Commercial/`, but their galleries aren't wired up (`gallery-manifest.json` only lists residential projects). The page also needs the standard footer.
+- [ ] **Footer:** update © 2025 to © 2026 on every page. The `/privacy` and `/terms` links point to pages that don't exist.
+- [ ] **Basics:** favicon, Open Graph/social preview tags, `sitemap.xml`, `robots.txt`.
+- [ ] **Testimonials:** the section was removed. Re-add it once real client quotes are available.
+- [ ] **About page:** confirm the spelling of Kirk's last name (the site shows "Bliessner").
+- [ ] **Minor:** rename `images/hero/hero-commercial 1.jpg` and `hero-commercial 2.jpg` to drop the spaces, and update the references.
 
 ---
 
-## The Four Business Lines
+## Session log
 
-| # | Line | Target Audience | Status |
-|---|------|----------------|--------|
-| 1 | FHG Builders — Residential GC | High-net-worth homeowners, Denver metro | Homepage built ✓ |
-| 2 | FHG Builders — Commercial Renovation GC | Business owners, property managers, commercial tenants | Not started |
-| 3 | FHG Builders — Design & Consulting | Residential + commercial clients needing advisory/design | Not started |
-| 4 | FHG Builders — Development | Investors, capital partners, institutional buyers | Not started |
+| Date | What changed |
+|------|--------------|
+| 2026-05 | Initial static site |
+| 2026-06 | Home, Residential, Commercial, Development, Portfolio and About built. `dev` and `main` in sync (last commit 6/29) |
+| 2026-12-14 | fhgbuilders.com moved to Netlify (Bluehost nameservers). HTTPS live |
+| 2026-12-15 | CLAUDE.md rewritten for the shared Project and the dev → main workflow. Amanda onboarding |
+| 2026-12-15 | Repo CLAUDE.md replaced with the rewritten version. Commercial hero tagline (desktop + mobile) changed to match Residential: "Standards Raised." / "Construction Shouldn't Be Hard." |
 
----
-
-## Brand & Copy Rules
-
-- **Tagline system (two parts, used together):**
-  - Line 1: *"Standards Raised."* — leads on Residential and Design pages
-  - Line 2: *"Construction Shouldn't Be Hard."* — leads on Commercial and Development pages
-- **Tone:** Confident, direct, professional. Not corporate-stiff, not contractor-casual.
-- **Never write:** Generic contractor copy ("we take pride in our work," "no job too big or too small")
-- **Photography first:** No stock photography. Flag any section needing images before writing placeholder content.
-- **Positioning:** Premium to luxury. Competes on craft, design intelligence, and reliability — not price.
-- **Geography:** Denver metro market. Luxury residential is the flagship credential.
-
----
-
-## Technical Rules for Claude
-
-1. **Fetch before editing** — always pull the current file from GitHub before making changes; never edit from memory
-2. **Use Python read/write scripts** for HTML/CSS edits — more reliable than str_replace on multi-line blocks
-3. **Duplicate script injection risk** — strip all existing instances of a script block via regex before reinserting; use distinct JS variable names (e.g., `heroSlides` not `slides`)
-4. **One file per task** — deliver one complete file per session; don't split changes across multiple partial files
-5. **No placeholder images** — if a section needs photography that doesn't exist yet, flag it and pause
-6. **Component consistency** — nav and footer HTML must stay identical across all pages; update CLAUDE.md when either changes
-7. **Mobile first** — every component must be fully responsive; test breakpoints at 375px, 768px, 1280px
-
----
-
-## Key Collaborators
-
-| Name | Role | Contact |
-|------|------|---------|
-| Brent Hanlon | Principal / Owner | bhanlon@fhgbuilders.com |
-| Jesse Steinert | Key Collaborator | jsteinert@fhgbuilders.com |
-
----
-
-## Session Log
-
-| Date | What Was Built | Status |
-|------|---------------|--------|
-| *(session 1)* | Homepage (index.html) — all 9 sections | Complete ✓ |
-| *(session 2)* | portfolio.html | Complete ✓ |
-| *(today)* | CLAUDE.md + .gitignore created | Complete ✓ |
-
-> **Update this log at the end of every session.** One line per session — what was built, what's done, what's pending.
-
----
-
-## Open Items / Known Issues
-
-- [ ] Real testimonial needed to replace placeholder in index.html §6
-- [ ] `pages/` folder and business line pages not yet built
-- [ ] `images/commercial/`, `images/design/`, `images/development/` folders needed when those lines are built
-- [ ] Footer copyright year shows 2025 — update to current year
-- [ ] Privacy Policy and Terms pages linked in footer but not built
-- [ ] Netlify live URL not yet recorded in this file
-- [ ] Legal LLC names for footer disclosure not confirmed (currently: "FHG Builders, LLC")
+> One line per session: what was built, what's done, what's pending.
