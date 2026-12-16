@@ -30,7 +30,7 @@
 |------|------|
 | Brent Hanlon | Owner. Reviews and merges `dev` into `main` |
 | Amanda Groves | Website development on `dev` |
-| Jesse Steinert | On the About team section. His email is in the Commercial contact box; his phone number is not on the site |
+| Jesse Steinert | On the About team section. His email and phone number are not on the site |
 
 ---
 
@@ -163,7 +163,7 @@ Site/
 | Calendly | Not used (removed 2026-12-15) |
 | Contact form submissions | Emailed to bhanlon@fhgbuilders.com by Netlify Forms. Forms: `home-inquiry`, `residential-inquiry`, `commercial-inquiry`. The recipient is set in Netlify (Forms > Submission notifications), not in the code |
 | Primary | Brent, bhanlon@fhgbuilders.com, 719-237-4448 |
-| Secondary | Jesse, jsteinert@fhgbuilders.com, in the Commercial contact box only. His phone number is not on the site |
+| Secondary | None. Jesse's email and phone number are not on the site |
 | Legal name in footer | FHG Builders, LLC, licensed general contractor in Colorado |
 
 ---
@@ -195,5 +195,6 @@ Site/
 | 2026-12-15 | Home, Residential and Commercial forms wired to Netlify Forms (emails to bhanlon@ once the Netlify notification is set up). Required fields now enforced; email subject includes the person's name; error message if sending fails. Fixed the form-handler console error on pages without a form |
 | 2026-12-15 | Inquiry form centered (single-column layout). Home stat: removed "Not collective experience…" line. Development title now "We Build / Where We Believe." (smaller on phones so it stays two lines). Portfolio subtitle no longer leaves "standard." alone on a line. Jesse's 303 number removed from Commercial and Development. Favicon added (ico, svg, apple-touch) to every page |
 | 2026-12-15 | Removed the vertical "Scroll" indicator from the Residential and Commercial heroes (it sat behind the project name). Home still has it |
+| 2026-12-15 | Commercial contact section now matches Home: single centered form ("Send us a message"), "Reach us directly" box removed (it held Brent's phone/email and Jesse's email). Commercial keeps its own heading and form fields |
 
 > One line per session: what was built, what's done, what's pending.
