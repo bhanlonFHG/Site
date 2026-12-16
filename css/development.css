@@ -253,3 +253,9 @@
   .dev-grid { grid-template-columns: 1fr; }
   .dev-contact-methods { gap: 1.5rem; flex-direction: column; }
 }
+
+/* Phones: size the two-line title ("We Build" / "Where We Believe.")
+   so the second line never wraps */
+@media (max-width: 600px) {
+  .dev-header h1 { font-size: 8.8vw; }
+}
