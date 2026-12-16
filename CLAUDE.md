@@ -194,5 +194,6 @@ Site/
 | 2026-12-15 | Calendly removed everywhere (Home/Residential inquiry widget, footer link, About button, CSS). "Schedule a Consultation" buttons now say "Start Your Project" and go to the form. Footer: Brent's phone/email only, © 2026, Privacy/Terms removed; standard footer added to Portfolio. Nav and footer identical on all pages |
 | 2026-12-15 | Home, Residential and Commercial forms wired to Netlify Forms (emails to bhanlon@ once the Netlify notification is set up). Required fields now enforced; email subject includes the person's name; error message if sending fails. Fixed the form-handler console error on pages without a form |
 | 2026-12-15 | Inquiry form centered (single-column layout). Home stat: removed "Not collective experience…" line. Development title now "We Build / Where We Believe." (smaller on phones so it stays two lines). Portfolio subtitle no longer leaves "standard." alone on a line. Jesse's 303 number removed from Commercial and Development. Favicon added (ico, svg, apple-touch) to every page |
+| 2026-12-15 | Removed the vertical "Scroll" indicator from the Residential and Commercial heroes (it sat behind the project name). Home still has it |
 
 > One line per session: what was built, what's done, what's pending.
