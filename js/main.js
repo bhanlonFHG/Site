@@ -94,12 +94,51 @@
 
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-  // Basic form handling
-  document.getElementById('inquiry-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const btn = this.querySelector('.btn-submit');
-    btn.textContent = 'Message Sent';
-    btn.style.background = '#2C3E35';
-    btn.disabled = true;
-    // TODO: wire to form endpoint (Formspree, Netlify Forms, or backend)
-  });
+  // Inquiry form: sends to Netlify Forms, which emails each submission to
+  // the address set in Netlify (Forms > Submission notifications).
+  // Only Home, Residential and Commercial have this form.
+  const inquiryForm = document.getElementById('inquiry-form');
+  if (inquiryForm) {
+    inquiryForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!inquiryForm.reportValidity()) return;   // enforce required fields
+
+      const submitBtn = inquiryForm.querySelector('.btn-submit');
+      const errorMsg  = inquiryForm.querySelector('.form-error');
+      const subjectEl = inquiryForm.querySelector('input[name="subject"]');
+
+      // Put the person's name in the email subject so inquiries are easy to spot
+      if (subjectEl) {
+        const fullName = [inquiryForm.first_name.value, inquiryForm.last_name.value]
+          .map(v => v.trim()).filter(Boolean).join(' ');
+        subjectEl.value = subjectEl.dataset.subjectBase + (fullName ? ': ' + fullName : '');
+      }
+
+      if (errorMsg) errorMsg.hidden = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      try {
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(inquiryForm)).toString()
+        });
+        if (!response.ok) throw new Error('Form submission failed: ' + response.status);
+
+        inquiryForm.reset();
+        submitBtn.textContent = 'Message Sent';
+        submitBtn.style.background = '#2C3E35';
+      } catch (err) {
+        console.error(err);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+        if (errorMsg) {
+          errorMsg.innerHTML = 'Something went wrong sending your message. Please email ' +
+            '<a href="mailto:bhanlon@fhgbuilders.com">bhanlon@fhgbuilders.com</a> or call ' +
+            '<a href="tel:7192374448">719-237-4448</a>.';
+          errorMsg.hidden = false;
+        }
+      }
+    });
+  }
