@@ -30,7 +30,7 @@
 |------|------|
 | Brent Hanlon | Owner. Reviews and merges `dev` into `main` |
 | Amanda Groves | Website development on `dev` |
-| Jesse Steinert | Secondary contact in the Commercial and Development page contact sections (not in the footer) |
+| Jesse Steinert | On the About team section. His email is in the Commercial contact box; his phone number is not on the site |
 
 ---
 
@@ -72,6 +72,9 @@ Site/
 ├── CLAUDE.md                 ← this file
 ├── README.md
 ├── .gitignore                ← excludes .DS_Store
+├── favicon.ico               ← 16/32/48px, black mountain mark
+├── favicon.svg               ← mountain mark; switches to light in dark mode
+├── apple-touch-icon.png      ← 180px, black mark on #F1F1F0
 ├── index.html                ← Home
 ├── residential.html
 ├── commercial.html
@@ -111,6 +114,10 @@ Site/
 **Footer (all pages, identical):** brand blurb · Our Services links · Contact (Brent's 719-237-4448 and bhanlon@fhgbuilders.com only) · Start a Project ("Send a Message", same target as the nav CTA, and "View All Projects") · © 2026 legal line. No Calendly and no Privacy/Terms links.
 
 **Calendly is not used anywhere on the site** (removed 2026-12-15). All "start a project" CTAs go to the contact form.
+
+**Head (all pages):** the same three favicon tags (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`) sit just above the Google Fonts links. They're built from the mountain path in the logo SVG.
+
+**Phone number:** Brent's 719-237-4448 is the only phone number on the site.
 
 ---
 
@@ -156,7 +163,7 @@ Site/
 | Calendly | Not used (removed 2026-12-15) |
 | Contact form submissions | Emailed to bhanlon@fhgbuilders.com by Netlify Forms. Forms: `home-inquiry`, `residential-inquiry`, `commercial-inquiry`. The recipient is set in Netlify (Forms > Submission notifications), not in the code |
 | Primary | Brent, bhanlon@fhgbuilders.com, 719-237-4448 |
-| Secondary | Jesse, jsteinert@fhgbuilders.com, 303-517-8534. Commercial and Development contact sections only; not in the footer |
+| Secondary | Jesse, jsteinert@fhgbuilders.com, in the Commercial contact box only. His phone number is not on the site |
 | Legal name in footer | FHG Builders, LLC, licensed general contractor in Colorado |
 
 ---
@@ -168,7 +175,7 @@ Site/
 - [ ] **Tagline casing:** the hero uses "Construction Shouldn't Be Hard." and other places use "Construction shouldn't be hard." Pick one.
 - [ ] **Development page:** three "Photo Coming Soon" project cards. The page has no form of its own, so its CTAs go to the Home form, whose project types are residential only.
 - [ ] **Portfolio:** 9 of 18 projects still say "Photos coming soon." Photos for **Cherry Valley** and **Clarkson St** are already in `images/Commercial/`, but their galleries aren't wired up (`gallery-manifest.json` only lists residential projects).
-- [ ] **Basics:** favicon, Open Graph/social preview tags, `sitemap.xml`, `robots.txt`.
+- [ ] **Basics:** Open Graph/social preview tags, `sitemap.xml`, `robots.txt`.
 - [ ] **Testimonials:** the section was removed. Re-add it once real client quotes are available.
 - [ ] **About page:** confirm the spelling of Kirk's last name (the site shows "Bliessner").
 - [ ] **Minor:** rename `images/hero/hero-commercial 1.jpg` and `hero-commercial 2.jpg` to drop the spaces, and update the references.
@@ -186,5 +193,6 @@ Site/
 | 2026-12-15 | Repo CLAUDE.md replaced with the rewritten version. Commercial hero tagline (desktop + mobile) changed to match Residential: "Standards Raised." / "Construction Shouldn't Be Hard." |
 | 2026-12-15 | Calendly removed everywhere (Home/Residential inquiry widget, footer link, About button, CSS). "Schedule a Consultation" buttons now say "Start Your Project" and go to the form. Footer: Brent's phone/email only, © 2026, Privacy/Terms removed; standard footer added to Portfolio. Nav and footer identical on all pages |
 | 2026-12-15 | Home, Residential and Commercial forms wired to Netlify Forms (emails to bhanlon@ once the Netlify notification is set up). Required fields now enforced; email subject includes the person's name; error message if sending fails. Fixed the form-handler console error on pages without a form |
+| 2026-12-15 | Inquiry form centered (single-column layout). Home stat: removed "Not collective experience…" line. Development title now "We Build / Where We Believe." (smaller on phones so it stays two lines). Portfolio subtitle no longer leaves "standard." alone on a line. Jesse's 303 number removed from Commercial and Development. Favicon added (ico, svg, apple-touch) to every page |
 
 > One line per session: what was built, what's done, what's pending.
