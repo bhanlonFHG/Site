@@ -30,7 +30,7 @@
 |------|------|
 | Brent Hanlon | Owner. Reviews and merges `dev` into `main` |
 | Amanda Groves | Website development on `dev` |
-| Jesse Steinert | Secondary contact listed on the site |
+| Jesse Steinert | Secondary contact in the Commercial and Development page contact sections (not in the footer) |
 
 ---
 
@@ -99,14 +99,18 @@ Site/
 
 | Page | Sections | Extra CSS/JS |
 |------|----------|--------------|
-| `index.html` | Hero slider → Brand statement + stats → Services (residential + commercial) → Featured portfolio → Inquiry (Calendly + form) → Footer | — |
+| `index.html` | Hero slider → Brand statement + stats → Services (residential + commercial) → Featured portfolio → Inquiry (contact form) → Footer | — |
 | `residential.html` | Hero → Brand statement → Services → Process → Inquiry → Footer | — |
 | `commercial.html` | Hero → Brand statement → Services → Process → Inquiry → Footer | — |
 | `development.html` | Header → Approach → Projects → Criteria → Contact (`#contact`) → Footer | `development.css` |
-| `portfolio.html` | Filterable project grid (18 projects) with a gallery modal. **No footer.** | `portfolio.css`, `portfolio.js` |
+| `portfolio.html` | Filterable project grid (18 projects) with a gallery modal → Footer | `portfolio.css`, `portfolio.js` |
 | `about.html` | Header → Philosophy → Team (Jesse, Brent, Dan, Kirk) → Inquiry → Footer | `about.css` |
 
-**Nav (all pages):** Logo (inline SVG) · Residential · Commercial · Projects · Development · About · "Start Your Project" CTA → `#inquiry` (portfolio links to `index.html#inquiry`).
+**Nav (all pages):** Logo (inline SVG) · Residential · Commercial · Projects · Development · About · "Start Your Project" CTA → the contact form: `#inquiry` on Home, Residential and Commercial (the pages that have the form), `index.html#inquiry` on Development, About and Portfolio.
+
+**Footer (all pages, identical):** brand blurb · Our Services links · Contact (Brent's 719-237-4448 and bhanlon@fhgbuilders.com only) · Start a Project ("Send a Message", same target as the nav CTA, and "View All Projects") · © 2026 legal line. No Calendly and no Privacy/Terms links.
+
+**Calendly is not used anywhere on the site** (removed 2026-12-15). All "start a project" CTAs go to the contact form.
 
 ---
 
@@ -149,21 +153,21 @@ Site/
 
 | Item | Value |
 |------|-------|
-| Calendly | `https://calendly.com/bhanlon-fhgbuilders/consultation` |
+| Calendly | Not used (removed 2026-12-15) |
+| Contact form submissions | Emailed to bhanlon@fhgbuilders.com by Netlify Forms. Forms: `home-inquiry`, `residential-inquiry`, `commercial-inquiry`. The recipient is set in Netlify (Forms > Submission notifications), not in the code |
 | Primary | Brent, bhanlon@fhgbuilders.com, 719-237-4448 |
-| Secondary | Jesse, jsteinert@fhgbuilders.com, 303-517-8534 |
+| Secondary | Jesse, jsteinert@fhgbuilders.com, 303-517-8534. Commercial and Development contact sections only; not in the footer |
 | Legal name in footer | FHG Builders, LLC, licensed general contractor in Colorado |
 
 ---
 
 ## Open items (priority order)
 
-- [ ] **Contact forms don't send.** The forms on Home, Residential and Commercial show "Message Sent" but deliver nothing (`js/main.js`, see the TODO). Wire them to Netlify Forms.
+- [ ] **Contact forms: finish the Netlify setup.** The code is done (Netlify Forms attributes, spam honeypot, real submission in `js/main.js`). Still needed, by someone with Netlify access: (1) Forms > **Enable form detection**; (2) redeploy; (3) Forms > Submission notifications > add an email notification to bhanlon@fhgbuilders.com for **any form**; (4) Brent clicks the confirmation link Netlify emails him; (5) send a test inquiry from the live site. Until then, the forms show an error with Brent's email and phone.
 - [ ] **Copy:** replace "enterprise-grade project management" everywhere it appears (Home headline, footer blurb on every page, meta descriptions, About, Commercial, Development). Brent to choose the replacement line.
 - [ ] **Tagline casing:** the hero uses "Construction Shouldn't Be Hard." and other places use "Construction shouldn't be hard." Pick one.
-- [ ] **Development page:** three "Photo Coming Soon" project cards. The nav CTA points to `#inquiry`, which doesn't exist on this page (its contact section is `#contact`).
-- [ ] **Portfolio:** 9 of 18 projects still say "Photos coming soon." Photos for **Cherry Valley** and **Clarkson St** are already in `images/Commercial/`, but their galleries aren't wired up (`gallery-manifest.json` only lists residential projects). The page also needs the standard footer.
-- [ ] **Footer:** update © 2025 to © 2026 on every page. The `/privacy` and `/terms` links point to pages that don't exist.
+- [ ] **Development page:** three "Photo Coming Soon" project cards. The page has no form of its own, so its CTAs go to the Home form, whose project types are residential only.
+- [ ] **Portfolio:** 9 of 18 projects still say "Photos coming soon." Photos for **Cherry Valley** and **Clarkson St** are already in `images/Commercial/`, but their galleries aren't wired up (`gallery-manifest.json` only lists residential projects).
 - [ ] **Basics:** favicon, Open Graph/social preview tags, `sitemap.xml`, `robots.txt`.
 - [ ] **Testimonials:** the section was removed. Re-add it once real client quotes are available.
 - [ ] **About page:** confirm the spelling of Kirk's last name (the site shows "Bliessner").
@@ -180,5 +184,7 @@ Site/
 | 2026-12-14 | fhgbuilders.com moved to Netlify (Bluehost nameservers). HTTPS live |
 | 2026-12-15 | CLAUDE.md rewritten for the shared Project and the dev → main workflow. Amanda onboarding |
 | 2026-12-15 | Repo CLAUDE.md replaced with the rewritten version. Commercial hero tagline (desktop + mobile) changed to match Residential: "Standards Raised." / "Construction Shouldn't Be Hard." |
+| 2026-12-15 | Calendly removed everywhere (Home/Residential inquiry widget, footer link, About button, CSS). "Schedule a Consultation" buttons now say "Start Your Project" and go to the form. Footer: Brent's phone/email only, © 2026, Privacy/Terms removed; standard footer added to Portfolio. Nav and footer identical on all pages |
+| 2026-12-15 | Home, Residential and Commercial forms wired to Netlify Forms (emails to bhanlon@ once the Netlify notification is set up). Required fields now enforced; email subject includes the person's name; error message if sending fails. Fixed the form-handler console error on pages without a form |
 
 > One line per session: what was built, what's done, what's pending.
