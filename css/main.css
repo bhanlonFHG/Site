@@ -986,6 +986,7 @@ a { text-decoration: none; color: inherit; }
 /* Form-only inquiry (no second column) */
 .inquiry-grid--single {
   grid-template-columns: minmax(0, 720px);
+  justify-content: center;
 }
 
 .inquiry-col-label {
