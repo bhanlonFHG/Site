@@ -241,48 +241,6 @@ a { text-decoration: none; color: inherit; }
   flex-shrink: 0;
 }
 
-.hero-scroll {
-  position: absolute;
-  bottom: 2.5rem;
-  right: 2.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.hero-scroll span {
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.40);
-  writing-mode: vertical-rl;
-}
-
-.hero-scroll-line {
-  width: 1px;
-  height: 48px;
-  background: rgba(255,255,255,0.25);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-scroll-line::after {
-  content: '';
-  position: absolute;
-  top: -100%;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(255,255,255,0.70);
-  animation: scrollLine 2s ease-in-out infinite;
-}
-
-@keyframes scrollLine {
-  0%   { top: -100%; }
-  100% { top: 100%; }
-}
-
 
 /* ============================================================
    HERO CAROUSEL
@@ -1323,7 +1281,6 @@ textarea {
   /* Hide overlaid content — too cluttered at this size */
   .hero-content { display: none; }
   .hero-proj-label { display: none; }
-  .hero-scroll { display: none; }
 
   /* Mobile tagline block — sits directly below hero */
   .hero-mobile-tagline {
