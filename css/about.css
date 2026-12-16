@@ -107,6 +107,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Headshots are cropped to 5:6 with heads near the top. When the card is
+     wider than 5:6 (phones), keep the crop anchored high so heads stay in frame. */
+  object-position: 50% 10%;
   display: block;
 }
 .team-photo-overlay {
