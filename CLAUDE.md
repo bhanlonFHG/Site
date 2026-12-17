@@ -202,6 +202,6 @@ Site/
 | 2026-12-15 | Commercial contact section now matches Home: single centered form ("Send us a message"), "Reach us directly" box removed (it held Brent's phone/email and Jesse's email). Commercial keeps its own heading and form fields |
 | 2026-12-15 | Removed the "Scroll" indicator from the Home hero too, and its CSS from `main.css` (no page uses it now) |
 | 2026-12-16 | About: added the four principals' headshots (`images/team/`), color, cropped to consistent head placement. Crop anchored high on phones |
-| 2026-12-17 | About: team section moved above Philosophy; principals reordered Jesse, Dan, Kirk, Brent; "Principal" replaced with job titles (cards and bio panels); Jesse/Dan bio text swapped back to the right people; Brent's bio rewritten; Kirk's last name corrected to Bliesener |
+| 2026-12-17 | About: team section moved above Philosophy; principals reordered Jesse, Dan, Kirk, Brent; "Principal" replaced with job titles (cards and bio panels; "&" in the two long titles so they fit on one line at 1180px+); Jesse/Dan bio text swapped back to the right people; Brent's bio rewritten; Kirk's last name corrected to Bliesener |
 
 > One line per session: what was built, what's done, what's pending.
