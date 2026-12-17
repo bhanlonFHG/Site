@@ -1,7 +1,7 @@
 # FHG Builders Website — Project Brief
 
 > The source of truth for every Claude session on the FHG website. It lives at the root of the repo, and the copy in the Claude Project should match it.
-> Last updated: 2026-12-15
+> Last updated: 2026-12-17
 
 ---
 
@@ -108,7 +108,7 @@ Site/
 | `commercial.html` | Hero → Brand statement → Services → Process → Inquiry → Footer | — |
 | `development.html` | Header → Approach → Projects → Criteria → Contact (`#contact`) → Footer | `development.css` |
 | `portfolio.html` | Filterable project grid (18 projects) with a gallery modal → Footer | `portfolio.css`, `portfolio.js` |
-| `about.html` | Header → Philosophy → Team (Jesse, Brent, Dan, Kirk, with headshots) → Inquiry → Footer | `about.css` |
+| `about.html` | Header → Team ("The principals": Jesse, Dan, Kirk, Brent, with headshots and job titles) → Philosophy → Inquiry → Footer | `about.css` |
 
 **Team headshots:** 600×720 (5:6, the card shape), color, no adjustments. Brent, Dan and Jesse are cropped to the same placement: head (hair to chin) about 43% of the frame height, eyes about 30% from the top, face centered. Kirk's source photo is tighter than that, so it's only resized; his face reads larger. Crop new or replacement headshots to the same placement.
 
@@ -180,7 +180,6 @@ Site/
 - [ ] **Portfolio:** 9 of 18 projects still say "Photos coming soon." Photos for **Cherry Valley** and **Clarkson St** are already in `images/Commercial/`, but their galleries aren't wired up (`gallery-manifest.json` only lists residential projects).
 - [ ] **Basics:** Open Graph/social preview tags, `sitemap.xml`, `robots.txt`.
 - [ ] **Testimonials:** the section was removed. Re-add it once real client quotes are available.
-- [ ] **About page:** confirm the spelling of Kirk's last name. The site shows "Bliessner"; his headshot file and email use "Bliesener".
 - [ ] **About page on phones:** the team cards switch to a wide 4:3 shape, which can't fit every full head (Kirk's chin touches the bottom edge). Option: use the tablet layout on phones (2 columns, 5:6 cards).
 - [ ] **Kirk's headshot:** a less tightly framed version would let it match the other three.
 - [ ] **Minor:** rename `images/hero/hero-commercial 1.jpg` and `hero-commercial 2.jpg` to drop the spaces, and update the references.
@@ -203,5 +202,6 @@ Site/
 | 2026-12-15 | Commercial contact section now matches Home: single centered form ("Send us a message"), "Reach us directly" box removed (it held Brent's phone/email and Jesse's email). Commercial keeps its own heading and form fields |
 | 2026-12-15 | Removed the "Scroll" indicator from the Home hero too, and its CSS from `main.css` (no page uses it now) |
 | 2026-12-16 | About: added the four principals' headshots (`images/team/`), color, cropped to consistent head placement. Crop anchored high on phones |
+| 2026-12-17 | About: team section moved above Philosophy; principals reordered Jesse, Dan, Kirk, Brent; "Principal" replaced with job titles (cards and bio panels); Jesse/Dan bio text swapped back to the right people; Brent's bio rewritten; Kirk's last name corrected to Bliesener |
 
 > One line per session: what was built, what's done, what's pending.
